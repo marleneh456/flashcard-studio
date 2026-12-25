@@ -118,7 +118,7 @@ function install(app){
       '<div class="management-grid"><button class="btn secondary" id="ds-backup" data-sync-op>Download Local Backup</button><button class="btn secondary" id="ds-restore" data-sync-op>Restore Backup</button></div>'+
       '<input type="file" accept=".json,application/json" id="ds-file" hidden>'+
       '<progress id="ds-progress" value="0" max="1" hidden></progress><p id="ds-progress-text" class="muted"></p><div id="ds-status" class="sync-status" role="status" aria-live="polite"></div><p id="ds-last" class="muted"></p>'+
-      '<p class="muted">Token stays in memory only; reconnect after reloading. Keep the data repository private. On first sync, upload from your correct device, then download on the other. Both devices must use the updated website. <a class="sync-link" href="SYNC-SETUP.md" target="_blank" rel="noopener">Setup instructions</a></p></section>',
+      '<p class="muted">Token stays in memory only; reconnect after reloading. Keep the data repository private. On first sync, upload from your correct device, then download on the other. Both devices must use the updated website. Connection version 5. <a class="sync-link" href="SYNC-SETUP.md" target="_blank" rel="noopener">Setup instructions</a></p></section>',
       el=>{
         el.querySelector('#ds-repo').value=store?.repo||lsGet('repo')||'';
         el.querySelector('#ds-connect').onclick=connect;el.querySelector('#ds-disconnect').onclick=disconnect;

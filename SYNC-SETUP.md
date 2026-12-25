@@ -9,7 +9,7 @@ On both the laptop and phone, open your existing Flashcard Studio website and se
 1. Extract the ZIP file.
 2. Copy all the files into your existing Flashcard Studio GitHub Pages website repository, replacing matching files. Do not delete the .git folder or change the website URL.
 3. Commit and push the update. Wait for GitHub Pages to deploy, then open the same HTTPS website URL on both devices. Refresh or close and reopen the site if the previous version appears.
-4. On a phone, tap the menu button (☰) to open the sidebar. You should see Device Sync and Storage Manager under Synchronization.
+4. On a phone, tap the menu button (☰) to open the sidebar. You should see Device Sync and Storage Manager under Synchronization. Open Device Sync and check for "Connection version 5" near the bottom of the dialog.
 
 The data repository created next is separate from the website code repository. Never upload your private data backups or token into the public website repository.
 
@@ -93,6 +93,7 @@ Browser quotas are estimates across the same origin and may include other GitHub
 - **Private data repository required:** select Private and do not enable Pages in the data repository.
 - **No cloud copy:** upload the correct device first.
 - **Local and remote differ:** back up both and choose a copy manually. No changes are silently merged.
+- **Connection to api.github.com could not be established:** open https://api.github.com/ in another tab. If that page does not load, check your internet or try another browser/network. If it opens, reload your updated Flashcard Studio site with Ctrl+F5 (Windows) and retry. Do not clear site storage. Make sure the Device Sync dialog says Connection version 5.
 - **Offline:** keep editing locally or use backups. Sync again when online.
 - The collection sync limit is 250 MiB of serialized card data, not an estimate of GitHub storage capacity. Browser memory, local quota, GitHub limits, and existing image limits also apply. Old chunks and commit history remain in the private repository; deleting cards from the app does not erase earlier Git commits. Use local backup for larger collections.
 

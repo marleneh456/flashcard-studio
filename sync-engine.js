@@ -52,16 +52,25 @@ async function verifyManifest(root){
   return root;
 }
 class GitHubStore{
-  constructor(repo,token,fetcher=global.fetch){
+  constructor(repo,token,fetcher){
     repo=String(repo).trim();token=String(token).trim();
     if(!/^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+$/.test(repo)||/\/\.{1,2}$/.test(repo)||repo.endsWith('.git'))throw Error('Enter your username/repository name (not the website URL).');
     if(!token.startsWith('github_pat_')||!/^github_pat_[A-Za-z0-9_]+$/.test(token))throw Error('Enter a fine-grained GitHub personal access token.');
-    this.repo=repo;this.token=token;this.fetcher=fetcher;this.branch=null;
+    // Call the native browser fetch with Window as its receiver. Saving it directly
+    // as a method of GitHubStore can produce an Illegal invocation in browsers.
+    this.repo=repo;this.token=token;this.fetcher=fetcher||((url,options)=>global.fetch(url,options));this.branch=null;
   }
   async request(path,{method='GET',body,missing=false,raw=false}={}){
     const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),60000);
     try{
-      let r;try{r=await this.fetcher('https://api.github.com/repos/'+this.repo+path,{method,headers:{Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json',Authorization:'Bearer '+this.token,'X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},credentials:'omit',cache:'no-store',redirect:'error',signal:ctrl.signal,body:body?JSON.stringify(body):undefined})}catch(e){throw Error(e.name==='AbortError'?'GitHub request timed out; please try again.':'Could not reach GitHub. Check your connection and open the HTTPS website.')}
+      let r;try{r=await this.fetcher('https://api.github.com/repos/'+this.repo+path,{method,headers:{Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json',Authorization:'Bearer '+this.token,'X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},credentials:'omit',cache:'no-store',redirect:'error',signal:ctrl.signal,body:body?JSON.stringify(body):undefined})}catch(e){
+        if(e?.name==='AbortError')throw Error('GitHub request timed out. Check your connection and try again.');
+        if(typeof navigator!=='undefined'&&navigator.onLine===false)throw Error('Your device is offline. Reconnect to the internet and try again.');
+        if(/illegal invocation/i.test(String(e?.message||'')))throw Error('Browser connection method failed. Refresh the updated HTTPS website and try again.');
+        // Do not expose request headers, tokens, URLs with parameters, or raw exception
+        // details in diagnostics. Fetch failures can be network, browser security or redirects.
+        throw Error('Connection to api.github.com could not be established (network/browser restriction). Open https://api.github.com/ in a new tab to check access, then try connecting again.');
+      }
       if(missing&&r.status===404)return null;
       if(!r.ok){
         if(r.status===401)throw Error('GitHub token is invalid or expired. Disconnect and reconnect with a valid token.');
