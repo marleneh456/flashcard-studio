@@ -72,7 +72,7 @@ Automatic sync checks every 15 seconds while the website is open, online, visibl
 
 A first connection without a shared version requires an explicit upload. Two independently changed versions are not automatically merged. If copies conflict, download local backups from both devices, decide which version to keep, then use Upload This Device or Download GitHub Copy. Restoring a backup pauses automatic sync until you choose a copy.
 
-The app syncs decks, all card text and images, mastered/starred status and completed test history. It does not overwrite local per-device navigation or save unfinished games/tests. Every download is verified before replacing local storage. Changed card groups are uploaded incrementally and the manifest update uses its previous GitHub SHA to reject conflicting writes.
+The app syncs decks (including custom colors), all card text and images, mastered/starred status and completed test history. It does not overwrite local per-device navigation or save unfinished games/tests. Every download is verified before replacing local storage. Changed card groups are uploaded incrementally and the manifest update uses its previous GitHub SHA to reject conflicting writes.
 
 ## 6. Storage Manager (GitHub is optional)
 

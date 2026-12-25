@@ -18,6 +18,8 @@ for offline revisits after the first successful load.
 
 FEATURES
 - My decks: create, name, color, describe, edit, and delete study decks.
+  Choose a preset deck color, tap the custom rainbow color picker, or enter
+  a six-digit hex color. Custom colors are saved and synchronized.
 - Add flashcards: text and one or more images on each side; upload or paste
   supported image formats. Edit, duplicate, delete, or star cards later.
 - Flashcards: tap a card or Flip button to see the answer. Use Previous/Next,
