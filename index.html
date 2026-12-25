@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f9fd">
+<title>Flashcard Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn mobile-menu" id="menuToggle" aria-label="Open decks" aria-expanded="false">☰</button>
+  <a class="brand" href="#" id="homeLink"><span class="brand-mark"><i></i><i></i></span><span>Flashcard <strong>Studio</strong></span></a>
+  <div class="top-right"><span id="saveStatus" class="save-status" role="status">Loading…</span><button class="btn secondary top-backup" id="backupBtn">⇩ Backup</button><button class="btn primary" id="topAdd">＋ Add flashcard</button></div>
+</header>
+<div class="app">
+  <aside id="sidebar" class="sidebar" aria-label="Study decks">
+    <div class="sidebar-intro"><h2>My decks</h2><button id="addDeck" class="icon-btn add-deck" title="Create deck" aria-label="Create deck">＋</button></div>
+    <div id="deckList" class="deck-list"></div>
+    <div class="side-bottom"><div class="side-line"></div><h3 class="side-section-title">Synchronization</h3><button class="side-link" id="deviceSyncBtn">↔ <span>Device Sync</span></button><div id="syncSidebarStatus" class="sync-sidebar-status">Not connected</div><button class="side-link" id="storageManagerBtn">▣ <span>Storage Manager</span></button><div class="side-line"></div><button class="side-link" id="historyBtn">◷ <span>Test history</span></button><button class="side-link" id="importBtn">⇧ <span>Import backup</span></button><button class="side-link mobile-backup" id="mobileBackup">⇩ <span>Export backup</span></button><input id="importFile" type="file" accept=".json,application/json" hidden><p class="device-note"><span class="status-dot"></span> Saved on this device</p></div>
+  </aside>
+  <button id="scrim" class="scrim" aria-label="Close decks" hidden></button>
+  <main id="main">
+    <section class="deck-heading"><div class="heading-left"><div class="deck-kicker"><span class="mini-dot" id="deckDot"></span><span>STUDY DECK</span></div><h1 id="deckTitle">My flashcards</h1><p id="deckSubtitle"></p></div><div class="heading-actions"><button class="btn primary" id="pdfBtn">⇩ Download PDF</button><button class="btn secondary" id="editDeck">✎ Edit deck</button><button class="btn quiet danger" id="deleteDeck" title="Delete deck">Delete</button></div></section>
+    <nav class="tabs" aria-label="Deck views"><button data-view="study" class="tab active"><span>▤</span> Flashcards</button><button data-view="cards" class="tab"><span>☷</span> All cards</button><button data-view="games" class="tab"><span>◇</span> Mini games</button><button data-view="test" class="tab"><span>✓</span> Practice test</button></nav>
+    <section id="view" class="view"></section>
+  </main>
+</div>
+<div id="modalRoot"></div><div id="toast" role="status" aria-live="polite"></div>
+<script src="pdf-export.js"></script>
+<script src="sync-engine.js"></script>
+<script src="device-sync.js"></script>
+<script src="app.js"></script>
+</body></html>
